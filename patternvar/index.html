@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Variables: experimental results</title>
+<meta name="description" content="Interactive results of the Pattern Variables paper (CPAIOR 2027): performance profiles, cactus plots, speed-ups, ablations and the figures of the experiments section.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="dash-root">
+<div class="pm">
+  <header id="top">
+    <h1>Pattern Variables: experimental results</h1>
+    <p class="pm-lede pm-links">Companion page to the paper <i>Pattern Variables</i> (CPAIOR 2027). <a href="#paper">Paper figures</a> <a href="#data">Data files</a></p>
+    <p class="pm-lede">The final group holds <b data-draw="kpi" data-source="kpi" data-field="runs" data-row="0">—</b> runs, of which <b data-draw="kpi" data-source="kpi" data-field="done_pct" data-row="0">—</b> finished. Every arm returned the same answer on <b data-draw="kpi" data-source="kpi" data-field="agree_pct" data-row="0">—</b> of the <b data-draw="kpi" data-source="kpi" data-field="checks" data-row="0">—</b> instances checked for parity; the <b data-draw="kpi" data-source="kpi" data-field="mismatches" data-row="0">—</b> that disagree are listed at the foot of the page.</p>
+  </header>
+
+  <h2 class="pm-sec" id="overall">Who is fastest, block by block</h2>
+  <p class="pm-secnote">The five charts in this section follow the experiment block chosen here.</p>
+  <div class="pm-bar">
+    <label for="pm-block">Experiment block</label>
+    <select id="pm-block" class="dash-select" data-draw="blocksel" data-source="blocks" aria-label="Experiment block"></select>
+    <span class="pm-muted" data-draw="blockdesc"></span>
+  </div>
+
+  <div class="pm-grid2">
+    <section class="pm-card" id="profile" data-embeddable>
+      <h3>Performance profile</h3>
+      <p class="pm-note">Share of the block's instances each arm solves within τ times the fastest arm's time on that instance. Higher and further left is better; an unsolved instance never counts.</p>
+      <div class="pm-chart dash-skeleton" data-draw="profile" data-source="rtb"></div>
+    </section>
+
+    <section class="pm-card" id="cactus" data-embeddable>
+      <h3>Cactus plot</h3>
+      <p class="pm-note">Instances solved (x) against the time needed for the n-th fastest one (y, log scale). Lines further right and lower are better.</p>
+      <div class="pm-chart dash-skeleton" data-draw="cactus" data-source="cactus"></div>
+    </section>
+  </div>
+
+  <section class="pm-card" id="speedup" data-embeddable>
+    <h3>Speed-up against the reference arm</h3>
+    <p class="pm-note">Geometric mean of time ÷ reference time on instances both solve, with its 95% interval (log scale). Below 1 the arm is faster. The hollow diamond is the same ratio from the previous run. Point at a row for its Wilcoxon p-value and counts.</p>
+    <div class="pm-chart dash-skeleton" data-draw="forest" data-source="blocks cmp"></div>
+  </section>
+
+  <div class="pm-grid2">
+    <section class="pm-card" id="pairs" data-embeddable>
+      <h3>Head to head, instance by instance</h3>
+      <p class="pm-note">Each point is one instance: reference time (x) against the chosen arm's time (y), both log scale and capped at the time limit. Below the diagonal the arm is faster; hollow points were not solved by one of the two.</p>
+      <div class="pm-controls">
+        <label>Arm<select class="dash-select" data-draw="pairsel" data-source="pairs" aria-label="Arm compared with the reference"></select></label>
+      </div>
+      <div class="pm-chart dash-skeleton" data-draw="pairs" data-source="pairs"></div>
+    </section>
+
+    <section class="pm-card" id="status" data-embeddable>
+      <h3>How each run ended</h3>
+      <p class="pm-note">Instances per arm by outcome. A memout is the model running out of memory while it is built.</p>
+      <div class="pm-chart dash-skeleton" data-draw="status" data-source="status"></div>
+    </section>
+  </div>
+
+  <h2 class="pm-sec" id="why">Why: model size, ablations and internal counters</h2>
+
+  <section class="pm-card" id="modelsize" data-embeddable>
+    <h3>Model size by task and approach</h3>
+    <p class="pm-note">One dot per arm, median over its instances (symmetric log scale, so zero is shown). Point at a dot for the arm and its maximum.</p>
+    <div class="pm-controls">
+      <label>Measure
+        <select class="dash-select" id="pm-msm" aria-label="Model size measure">
+          <option value="sum_scope_median">Sum of constraint scopes</option>
+          <option value="int_vars_median">Integer variables</option>
+          <option value="constraints_median">Constraints</option>
+          <option value="struct_vars_median">Structured variables</option>
+        </select>
+      </label>
+    </div>
+    <div class="pm-chart dash-skeleton" data-draw="msize" data-source="msize"></div>
+  </section>
+
+  <section class="pm-card" id="ablation" data-embeddable>
+    <h3>Ablations: each variant against the default</h3>
+    <p class="pm-note">Geometric mean of variant time ÷ default time with its 95% interval (log scale). Above 1 the variant is slower. A star marks Wilcoxon p &lt; 0.05.</p>
+    <div class="pm-controls">
+      <label>Ablation block<select class="dash-select" data-draw="ablsel" data-source="abl" aria-label="Ablation block"></select></label>
+    </div>
+    <div class="pm-chart dash-skeleton" data-draw="ablation" data-source="abl"></div>
+  </section>
+
+  <section class="pm-card" id="counters" data-embeddable>
+    <h3>Internal counters in the event ablation (block AB2)</h3>
+    <p class="pm-note">Per search node, for each PV arm and propagation variant.</p>
+    <div class="pm-controls">
+      <label>Counter
+        <select class="dash-select" id="pm-ctm" aria-label="Counter">
+          <option value="propagator_calls_per_node">Propagator calls per node</option>
+          <option value="propagator_idle_per_node">Idle propagator calls per node</option>
+          <option value="propagator_skips_per_node">Skipped propagator calls per node</option>
+          <option value="idle_frac_median">Idle fraction (median)</option>
+          <option value="support_counts_per_node">Support counts per node</option>
+        </select>
+      </label>
+    </div>
+    <div class="pm-chart dash-skeleton" data-draw="counters" data-source="ctr"></div>
+  </section>
+
+  <h2 class="pm-sec" id="more">Supporting views</h2>
+
+  <section class="pm-card" id="scaling" data-embeddable>
+    <h3>Scaling with the support threshold</h3>
+    <p class="pm-note">Time per arm as the minimum support changes, default settings only (log scale). Hollow points at the dashed line hit the time limit.</p>
+    <div class="pm-controls">
+      <label>Task<select class="dash-select" data-draw="stask" data-source="inst" aria-label="Task"></select></label>
+      <label>Dataset<select class="dash-select" data-draw="sds" data-source="inst" aria-label="Dataset"></select></label>
+      <label>Query<select class="dash-select" data-draw="sq" data-source="inst" aria-label="Query"></select></label>
+    </div>
+    <div class="pm-chart dash-skeleton" data-draw="scaling" data-source="inst"></div>
+  </section>
+
+  <section class="pm-card" id="concept" data-embeddable>
+    <h3>Concept learning: best objective found</h3>
+    <p class="pm-note">Best objective value reached by each method on each instance (log scale). A missing dot means the method found none.</p>
+    <div class="pm-chart dash-skeleton" data-draw="concept" data-source="concept"></div>
+  </section>
+
+  <h2 class="pm-sec" id="sanity">Sanity checks</h2>
+  <div class="pm-kpis">
+    <div class="pm-card pm-kpi" id="kpi-done" data-embeddable><span class="pm-v" data-draw="kpi" data-source="kpi" data-field="done_pct" data-row="0">—</span><span class="pm-k">of runs finished</span></div>
+    <div class="pm-card pm-kpi" id="kpi-agree" data-embeddable><span class="pm-v" data-draw="kpi" data-source="kpi" data-field="agree_pct" data-row="0">—</span><span class="pm-k">of parity checks agree</span></div>
+    <div class="pm-card pm-kpi" id="kpi-mis" data-embeddable><span class="pm-v" data-draw="kpi" data-source="kpi" data-field="mismatches" data-row="0">—</span><span class="pm-k">instances where arms disagree</span></div>
+  </div>
+
+  <div class="pm-grid2">
+    <section class="pm-card" id="provenance" data-embeddable>
+      <h3>Runs by approach</h3>
+      <p class="pm-note">Finished against unfinished runs, all from commit 296dd1c.</p>
+      <div class="pm-chart dash-skeleton" data-draw="prov" data-source="prov" style="min-height:180px"></div>
+    </section>
+
+    <section class="pm-card" id="mismatches" data-embeddable>
+      <h3>Parity mismatches</h3>
+      <p class="pm-note">Instances where the arms that finished did not return the same answer.</p>
+      <div class="pm-tablewrap">
+        <table data-source="parity" data-row-key="task,dataset,minsup,query,ablation">
+          <thead><tr><th data-field="task">Task</th><th data-field="dataset">Dataset</th><th data-field="minsup">Minsup</th><th data-field="query">Query</th><th data-field="ablation">Ablation</th><th data-field="arms_done">Arms finished</th></tr></thead>
+          <tbody data-draw="partable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="pm-sec" id="paper">Paper figures (Section 5)</h2>
+  <p class="pm-secnote">One figure per table or figure of the experiments section, plus figures for results the paper only states in the text. Grey bands mark ±5%, which the paper reads as on par.</p>
+
+  <section class="pm-card" id="p-summary" data-embeddable>
+    <h3>All headline ratios, by research question</h3>
+    <p class="pm-note">A one-glance overview for the start of Section 5. Each row is the ratio the paper quotes, recomputed from the latest results.</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_summary" data-source="blocks abl ablinst"></div>
+  </section>
+
+  <section class="pm-card" id="p-t2" data-embeddable>
+    <h3>Table 2 · RQ1: model size</h3>
+    <p class="pm-note">Median total constraint scope of the smallest model of each approach (log). The label is the STD ÷ PV factor; the dotted line is the 3·10⁸-entry model-size guard.</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_t2" data-source="msize"></div>
+  </section>
+
+  <section class="pm-card" id="p-t3" data-embeddable>
+    <h3>Table 3 · RQ2: plain mining, PV against NV</h3>
+    <p class="pm-note">PV ÷ NV with its 95% interval (dot) and the original OscaR implementation ÷ NV (hollow square), log scale. Right: PV ÷ NV, then instances solved by NV, PV and STD.</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_t3" data-source="blocks"></div>
+  </section>
+
+  <section class="pm-card" id="p-f2a" data-embeddable>
+    <h3>Fig. 2(a) · RQ2: time per instance</h3>
+    <p class="pm-note">Left: PV against the NV reference per instance (log; diagonal equal, dotted 2×, 0.5×, 0.1×; hollow = unsolved, at 600 s). Right: distribution of the per-instance ratio, which shows the 5–20% shift that the scatter hides.</p>
+    <div class="pm-grid2">
+      <div class="pm-chart dash-skeleton" data-draw="p_f2a" data-source="pairs"></div>
+      <div class="pm-chart dash-skeleton" data-draw="p_f2a_hist" data-source="pairs"></div>
+    </div>
+  </section>
+
+  <section class="pm-card" id="p-f2b" data-embeddable>
+    <h3>Fig. 2(b) · RQ3: minimum span (C3)</h3>
+    <p class="pm-note">Left: each model against NV PPICt without the bound (log). Right: PV per instance, termination check against span bound; the black line joins the geometric means.</p>
+    <div class="pm-grid2">
+      <div class="pm-chart dash-skeleton" data-draw="p_f2b" data-source="pairs ablinst"></div>
+      <div class="pm-chart dash-skeleton" data-draw="p_f2b_slope" data-source="ablinst"></div>
+    </div>
+  </section>
+
+  <section class="pm-card" id="p-t4" data-embeddable>
+    <h3>Table 4 · RQ3: combined queries</h3>
+    <p class="pm-note">Time over the fused NV reference (gm, 95% CI, log). Colour says where the gain comes from: when NV gets PV's shortcut or bound (red), it lands next to PV (blue).</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_t4" data-source="blocks abl ablinst"></div>
+  </section>
+
+  <section class="pm-card" id="p-f3a" data-embeddable>
+    <h3>Fig. 3(a) · RQ3: closed itemsets</h3>
+    <p class="pm-note">Left: instances solved within a time (dashed: external tools). Right: median µs per node. The trees are identical, so the gain is per node.</p>
+    <div class="pm-grid2">
+      <div class="pm-chart dash-skeleton" data-draw="p_f3a" data-source="cactus"></div>
+      <div class="pm-chart dash-skeleton" data-draw="p_f3a_bars" data-source="blocks"></div>
+    </div>
+  </section>
+
+  <section class="pm-card" id="p-f3b" data-embeddable>
+    <h3>Fig. 3(b) · RQ5: cost of the abstraction</h3>
+    <p class="pm-note">Variant time ÷ default PV time (gm, 95% CI, log), one dot per arm, coloured by task; hollow dots are NV models. Rows are sorted by effect. Right: range over arms; every variant explores the same tree.</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_f3b" data-source="abl"></div>
+  </section>
+
+  <section class="pm-card" id="p-events" data-embeddable>
+    <h3>Section 5.3 · events: fewer calls, same time</h3>
+    <p class="pm-note">Propagator calls per node in block AB2 (light bar) and the idle part of them (dark), with the time ratio to the default. Six event kinds halve the calls, but the calls saved were idle ones.</p>
+    <div class="pm-chart dash-skeleton" data-draw="p_events" data-source="ctr abl"></div>
+  </section>
+
+  <div class="pm-grid2">
+    <section class="pm-card" id="p-rq4" data-embeddable>
+      <h3>Section 5.3 · RQ4: search changes nodes, not time</h3>
+      <p class="pm-note">Nodes ratio against time ratio for each search setting (log both; bars: 95% CI of time). Points in the grey band change the tree at equal time.</p>
+      <div class="pm-chart dash-skeleton" data-draw="p_rq4" data-source="abl"></div>
+    </section>
+
+    <section class="pm-card" id="p-concept" data-embeddable>
+      <h3>Section 5.4 · RQ6: concept-learning incumbents</h3>
+      <p class="pm-note">Instances where PV's best concept has a lower error than the competitor's, the same, or a higher one. Only instances where both found a concept are counted.</p>
+      <div class="pm-chart dash-skeleton" data-draw="p_concept" data-source="concept" style="min-height:120px"></div>
+    </section>
+  </div>
+
+  <div class="pm-grid2">
+    <section class="pm-card" id="p-rules" data-embeddable>
+      <h3>Section 5.4 · RQ6: association rules</h3>
+      <p class="pm-note">Time ratios (gm, 95% CI, log). The pooled PV ÷ SPMF ratio hides a crossover: PV wins short runs, where the JVM start dominates, and SPMF wins long ones.</p>
+      <div class="pm-chart dash-skeleton" data-draw="p_rules" data-source="blocks pairs"></div>
+    </section>
+
+    <section class="pm-card" id="p-g1" data-embeddable>
+      <h3>Section 5.4 · RQ6: sequences of itemsets (G1)</h3>
+      <p class="pm-note">Time per instance for PV, CM-SPADE and PrefixSpan (log; hollow = not solved). With eight instances, the points say more than a mean.</p>
+      <div class="pm-chart dash-skeleton" data-draw="p_g1" data-source="pairs"></div>
+    </section>
+  </div>
+
+  <details>
+    <summary>Notes on the data</summary>
+    <p>All figures are drawn in your browser from the CSV files listed below (final run group only). Times are wall-clock seconds with a 600 s limit. Ratios compare times only on instances both arms solved; intervals are 95% bootstrap intervals. Two ratios that no summary file holds (PV with the span bound over PPICt, and PV over SPMF split by run length) are recomputed here per instance with a seeded bootstrap, so their intervals can differ slightly from the paper's.</p>
+  </details>
+
+  <section id="data">
+    <h2 class="pm-sec">Data files</h2>
+    <p class="pm-secnote">Each chart reads one or more of these files; all are plain CSV.</p>
+    <ul class="pm-files">
+      <li><a href="data/blocks.csv">blocks.csv</a>: per block and arm, solved counts and time ratios to the reference</li>
+      <li><a href="data/compare_p13.csv">compare_p13.csv</a>: ratios in this run and the previous one</li>
+      <li><a href="data/ratio_to_best.csv">ratio_to_best.csv</a>: time over the fastest arm, per instance</li>
+      <li><a href="data/cactus.csv">cactus.csv</a>: cactus curves</li>
+      <li><a href="data/pairs.csv">pairs.csv</a>: per-instance times of each arm and its reference</li>
+      <li><a href="data/instances.csv">instances.csv</a>: one row per instance and arm</li>
+      <li><a href="data/status.csv">status.csv</a>: run outcomes</li>
+      <li><a href="data/model_size.csv">model_size.csv</a>: model sizes</li>
+      <li><a href="data/ablation_summary.csv">ablation_summary.csv</a>: ablation ratios</li>
+      <li><a href="data/ablation.csv">ablation.csv</a>: ablations per instance</li>
+      <li><a href="data/counters_ab2.csv">counters_ab2.csv</a>: search counters</li>
+      <li><a href="data/concept_incumbents.csv">concept_incumbents.csv</a>: concept-learning incumbents</li>
+      <li><a href="data/parity.csv">parity.csv</a>: answer parity across arms</li>
+      <li><a href="data/provenance.csv">provenance.csv</a>: run counts per approach and commit</li>
+    </ul>
+  </section>
+
+  <p class="pm-foot">Data built <span data-meta="built">—</span> from <span data-meta="source">—</span>. Page drawn with <a href="https://d3js.org">d3</a>.</p>
+</div>
+<script src="js/d3.v7.min.js"></script>
+<script src="js/static-dash.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

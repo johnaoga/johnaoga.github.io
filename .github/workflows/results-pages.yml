@@ -1,0 +1,63 @@
+# Rebuild the paper results pages (patternvar/ and any folder like it).
+#
+# Runs when you push a change to a page folder's data/ or build_site.py, or by
+# hand from the Actions tab. It checks every page's CSVs, refreshes its
+# data/meta.json, commits that back to main and asks GitHub Pages to republish.
+# A new page folder (top-level, with build_site.py and data/) is picked up
+# automatically.
+name: Results pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*/data/**"
+      - "*/build_site.py"
+      - ".github/scripts/rebuild_results_pages.sh"
+      - ".github/workflows/results-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commit the refreshed data/ back
+  pages: write     # request a Pages build after that commit
+
+concurrency:
+  group: results-pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check and rebuild every results page
+        run: bash .github/scripts/rebuild_results_pages.sh
+
+      - name: Commit refreshed data
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*/data/'
+          git commit -m "Rebuild results pages data"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not start other workflows, so the
+      # Pages build for the commit above is requested explicitly.
+      - name: Republish GitHub Pages
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Could not request a Pages build; it will go out with the next push."

@@ -1,0 +1,62 @@
+{
+ "built": "2026-12-15 07:13 UTC",
+ "source": "uploads (group final)",
+ "files": {
+  "blocks.csv": {
+   "rows": 326,
+   "sha256": "1b41254fdc969328"
+  },
+  "compare_p13.csv": {
+   "rows": 326,
+   "sha256": "a5420b6597e1c06e"
+  },
+  "ratio_to_best.csv": {
+   "rows": 7906,
+   "sha256": "8177134eaa324d57"
+  },
+  "cactus.csv": {
+   "rows": 6734,
+   "sha256": "582b8a00b3726f89"
+  },
+  "pairs.csv": {
+   "rows": 7241,
+   "sha256": "af6ea4899cae0ffe"
+  },
+  "instances.csv": {
+   "rows": 4312,
+   "sha256": "edb9455bfc423d0f"
+  },
+  "status.csv": {
+   "rows": 438,
+   "sha256": "b2e9d795df857145"
+  },
+  "model_size.csv": {
+   "rows": 40,
+   "sha256": "79822bae7e105e90"
+  },
+  "ablation_summary.csv": {
+   "rows": 76,
+   "sha256": "ee541c6ae9f7ca5e"
+  },
+  "ablation.csv": {
+   "rows": 1050,
+   "sha256": "40e3fa33f917087c"
+  },
+  "counters_ab2.csv": {
+   "rows": 39,
+   "sha256": "27d3287762378920"
+  },
+  "concept_incumbents.csv": {
+   "rows": 44,
+   "sha256": "2ea5cecb99b9d642"
+  },
+  "parity.csv": {
+   "rows": 1208,
+   "sha256": "52bb5a27a95353ac"
+  },
+  "provenance.csv": {
+   "rows": 10,
+   "sha256": "69c4db2c52dfe5f1"
+  }
+ }
+}

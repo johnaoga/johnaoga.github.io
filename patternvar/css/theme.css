@@ -1,0 +1,120 @@
+/* theme.css — design tokens used by style.css and charts.js, with a dark variant.
+ * Series colours follow Okabe–Ito (colour-blind safe) and match the paper:
+ * 1 PV, 2 NV, 3 STD, 4 OscaR, 5 External, then extra series. */
+:root {
+  --color-fg: #1f1e1c;
+  --color-fg-muted: #66645f;
+  --color-bg: #faf9f6;
+  --color-panel: #ffffff;
+  --color-border-line: #e3e1da;
+  --color-ok: #2e7d4f;
+  --color-warn: #c98500;
+  --color-bad: #c0392b;
+
+  --series-1: #0072B2;
+  --series-2: #E69F00;
+  --series-3: #8c8c8c;
+  --series-4: #CC79A7;
+  --series-5: #009E73;
+  --series-6: #D55E00;
+  --series-7: #56B4E9;
+  --series-8: #B8A000;
+
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 19px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
+  --cds-radius: 8px;
+
+  --cds-chart-muted: #b8b5ad;
+  --cds-chart-status-critical: #8e1b1b;
+  --cds-chart-grid: #ecebe6;
+  --cds-chart-axis: #c8c5bc;
+  --cds-chart-reference: #8a877f;
+  --cds-text-secondary: #66645f;
+
+  --cds-surface-popover: #ffffff;
+  --cds-border: #d9d6cd;
+  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .12);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #ecebe8;
+    --color-fg-muted: #a6a39c;
+    --color-bg: #1c1b19;
+    --color-panel: #262522;
+    --color-border-line: #3a3935;
+    --color-ok: #5cb98a;
+    --color-warn: #e2a72e;
+    --color-bad: #e3675a;
+    --series-1: #3b9be0;
+    --series-3: #a8a8a8;
+    --series-8: #e2cf3a;
+    --cds-chart-muted: #6c6a64;
+    --cds-chart-grid: #33322e;
+    --cds-chart-axis: #55534d;
+    --cds-chart-reference: #9a978f;
+    --cds-text-secondary: #a6a39c;
+    --cds-surface-popover: #2f2e2b;
+    --cds-border: #4a4843;
+    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--color-bg); }
+body {
+  margin: 0;
+  color: var(--color-fg);
+  background: var(--color-bg);
+  font-family: var(--font-anthropic-sans);
+  font-size: var(--cds-font-size-body);
+  line-height: 1.5;
+}
+#dash-root { max-width: 1180px; margin: 0 auto; padding: var(--cds-pad-xl) var(--cds-pad-lg) 64px; }
+a { color: var(--series-1); }
+
+/* Controls */
+.dash-select {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-fg);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border-line);
+  border-radius: 6px;
+  padding: 5px 30px 5px 10px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%),
+                    linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  max-width: 100%;
+}
+.dash-select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+
+/* Loading placeholder */
+.dash-skeleton { position: relative; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 6px;
+  background: var(--cds-chart-grid);
+  min-height: 1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dash-skeleton::after { animation: dash-pulse 1.4s ease-in-out infinite; }
+  @keyframes dash-pulse { 50% { opacity: .45; } }
+}
+span.dash-skeleton, b.dash-skeleton { display: inline-block; min-width: 3ch; }

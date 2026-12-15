@@ -56,8 +56,15 @@ for i, k in enumerate(bib_data.entries.keys()):
 	except KeyError:
 		a2 = ''
 	
+	# supplementary material: a results page of the site, e.g. supp = {patternvar/}
+	try:
+		suppurl = bib_data.entries[k].fields['supp']
+		a3 = f'<a href="{suppurl}" class="style3" target="_blank" title="Supplementary material: experimental results"><span class="icon solid fa-chart-bar"></span></a>'
+	except KeyError:
+		a3 = ''
+
 	td1 = f'<td>{author}:<br /> <b>{title}</b>. <i>{pub}</i> <em>({type} paper)</em> </td>'
-	td2 = f'<td class="pub"><a href="{pdf}" class="style1" download><strong class="icon solid fa-file-pdf"></strong></a> {a1} {a2}</td>'
+	td2 = f'<td class="pub"><a href="{pdf}" class="style1" download><strong class="icon solid fa-file-pdf"></strong></a> {a1} {a2} {a3}</td>'
 	trs += f'<tr class="rowpub {type}pub">\n\t<td></td>\n\t{td1}\n\t{td2}\n</tr>\n'
 	
 	n_paper_in_year += 1
