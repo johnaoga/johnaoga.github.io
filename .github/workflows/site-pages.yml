@@ -1,0 +1,63 @@
+# Rebuild the generated parts of pub.html (from john.bib) and tools.html (from
+# tools.toml).
+#
+# Runs when you push a change to john.bib, tools.toml or the generator, or by
+# hand from the Actions tab. If a field is wrong (e.g. more than two links) the
+# run fails and its log names the entry. Otherwise the updated pages are
+# committed back to main and GitHub Pages is asked to republish.
+name: Site pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "john.bib"
+      - "tools.toml"
+      - "scripts/build_pages.py"
+      - ".github/workflows/site-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commit the rebuilt pages back
+  pages: write     # request a Pages build after that commit
+
+concurrency:
+  group: site-pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild pub.html and tools.html
+        run: python scripts/build_pages.py
+
+      - name: Commit rebuilt pages
+        id: commit
+        run: |
+          if git diff --quiet -- pub.html tools.html; then
+            echo "Nothing changed."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pub.html tools.html
+          git commit -m "Rebuild pub.html and tools.html"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not start other workflows, so the
+      # Pages build for the commit above is requested explicitly.
+      - name: Republish GitHub Pages
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Could not request a Pages build; it will go out with the next push."

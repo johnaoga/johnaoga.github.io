@@ -32,10 +32,9 @@ To add the results page of another paper, copy a folder with the same layout
 repository root and push. The workflow picks it up without any change. To run
 the same check locally: `bash .github/scripts/rebuild_results_pages.sh`.
 
-Results pages are not listed in the site menu. Link them from the paper's row
-in `pub.html` with the supplementary-material icon (snippet at the top of the
-publications table), or with `supp = {patternvar/}` in `john.bib` when using
-`bibparser.py`.
+Results pages are not listed in the site menu. Link one from its paper with
+`results = {patternvar/}` in `john.bib`: the publications table then shows the
+supplementary-material icon next to the paper.
 
 `.nojekyll` stops GitHub from running Jekyll over the files. All paths are
 relative.

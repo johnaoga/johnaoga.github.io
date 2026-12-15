@@ -1,9 +1,43 @@
+% Publications of the website. Editing this file and pushing it to main rebuilds
+% the publications table of pub.html (scripts/build_pages.py, workflow
+% .github/workflows/site-pages.yml). Entries are grouped by year, newest first,
+% in the order of this file within a year.
+%
+% Usual BibTeX fields: author, title, year, journal (article) or booktitle
+% (inproceedings), url. Extra fields used by the website, all optional:
+%   status  = {under review}       or {in progress}, {submitted to CP 2027}, ...
+%                                  listed first, under "Under review & in progress";
+%                                  remove it once accepted
+%   venue   = {...}                text shown instead of journal/booktitle
+%   note    = {...}                added after the paper type, e.g. {original software publication}
+%   pdf     = {...}                paper link (default: url)
+%   slides  = {...}                slides (URL or ./assets/docs/file.pdf)
+%   video   = {...}                talk video
+%   results = {patternvar/}        results page on this site (supplementary material)
+%   links   = {Code https://github.com/x/y, arXiv https://arxiv.org/abs/1234.5678}
+%                                  at most two other links, "Label URL" separated by
+%                                  commas; Code/GitHub get a code icon, arXiv/HAL/
+%                                  preprint a document icon, anything else a link icon
+%
+% Example of a paper under review (write it with a leading at-sign):
+%   inproceedings{aoga2027patternvar,
+%     author  = {John O. R. Aoga and ...},
+%     title   = {Pattern Variables},
+%     booktitle = {CPAIOR 2027},
+%     year    = {2027},
+%     status  = {under review},
+%     results = {patternvar/}
+%   }
+
 @article{crochet2026panther,
   author       = {Christophe Crochet and
                   John O. R. Aoga and
                   Axel Legay},
   title        = {{PANTHER}: Pluginizable testing environment for network protocols},
   journal      = {Science of Computer Programming},
+  venue        = {Science of Computer Programming, 248:103389},
+  note         = {original software publication},
+  links        = {Code https://github.com/ElNiak/PANTHER},
   volume       = {248},
   pages        = {103389},
   url          = {https://doi.org/10.1016/j.scico.2025.103389},
@@ -21,6 +55,8 @@
   title        = {Formally Discovering and Reproducing Network Protocols Vulnerabilities},
   booktitle    = {Secure IT Systems - 29th Nordic Conference, NordSec 2024, Karlstad, Sweden,
                   November 6-7, 2024, Proceedings},
+  venue        = {Secure IT Systems, NordSec 2024, Karlstad, Sweden, 6-7th November 2024, LNCS, Springer},
+  links        = {arXiv https://arxiv.org/abs/2503.01538},
   series       = {Lecture Notes in Computer Science},
   publisher    = {Springer},
   url          = {https://doi.org/10.1007/978-3-031-79007-2_22},
@@ -39,6 +75,7 @@
   title        = {Network Simulator-centric Compositional Testing},
   booktitle    = {Formal Techniques for Distributed Objects, Components, and Systems - 44th IFIP WG 6.1
                   International Conference, FORTE 2024, Groningen, The Netherlands, June 17-21, 2024},
+  venue        = {DisCoTec 2024, Groningen, The Netherlands, 17-21 Jun 2024, FORTE 2024},
   series       = {Lecture Notes in Computer Science},
   publisher    = {Springer},
   url          = {https://doi.org/10.1007/978-3-031-62645-6_10},
@@ -174,7 +211,7 @@
   timestamp    = {Sat, 12 Oct 2019 01:00:00 +0200},
   biburl       = {https://dblp.org/rec/conf/cp/AogaNS19.bib},
   bibsource    = {dblp computer science bibliography, https://dblp.org},
-  slide        = 1
+  slides       = {./assets/docs/aoga_2019_3.pdf}
 }
 
 @inproceedings{DBLP:conf/cpaior/CappartAS18,
@@ -197,7 +234,7 @@
   timestamp    = {Tue, 14 May 2019 10:00:47 +0200},
   biburl       = {https://dblp.org/rec/conf/cpaior/CappartAS18.bib},
   bibsource    = {dblp computer science bibliography, https://dblp.org},
-  slide        = 1
+  slides       = {./assets/docs/aoga_2018_1.pdf}
 }
 
 @inproceedings{DBLP:conf/dis/AogaGNS18,
@@ -223,7 +260,7 @@
   timestamp    = {Mon, 28 Aug 2023 21:17:13 +0200},
   biburl       = {https://dblp.org/rec/conf/dis/AogaGNS18.bib},
   bibsource    = {dblp computer science bibliography, https://dblp.org},
-  slide        = 1
+  slides       = {./assets/docs/aoga_2018_2.pdf}
 }
 
 @article{DBLP:journals/constraints/AogaGS17,
@@ -240,7 +277,8 @@
   doi          = {10.1007/s10601-017-9272-3},
   timestamp    = {Mon, 26 Oct 2020 00:00:00 +0100},
   biburl       = {https://dblp.org/rec/journals/constraints/AogaGS17.bib},
-  bibsource    = {dblp computer science bibliography, https://dblp.org}
+  bibsource    = {dblp computer science bibliography, https://dblp.org},
+  slides       = {./assets/docs/cpaior_2017.pdf}
 }
 
 @inproceedings{DBLP:conf/cp/SchausAG17,
@@ -262,7 +300,7 @@
   timestamp    = {Tue, 29 Dec 2020 00:00:00 +0100},
   biburl       = {https://dblp.org/rec/conf/cp/SchausAG17.bib},
   bibsource    = {dblp computer science bibliography, https://dblp.org},
-  slide        = {https://sites.uclouvain.be/cp4dm/cp17aoga-slides.pdf}
+  slides       = {https://sites.uclouvain.be/cp4dm/cp17aoga-slides.pdf}
 }
 
 @inproceedings{DBLP:conf/pkdd/AogaGS16,
@@ -288,7 +326,7 @@
   timestamp    = {Sun, 25 Oct 2020 01:00:00 +0200},
   biburl       = {https://dblp.org/rec/conf/pkdd/AogaGS16.bib},
   bibsource    = {dblp computer science bibliography, https://dblp.org},
-  slide        = {https://sites.uclouvain.be/cp4dm/pkdd17aoga-slides.pdf},
+  slides       = {https://sites.uclouvain.be/cp4dm/pkdd17aoga-slides.pdf},
   video        = {https://sites.uclouvain.be/cp4dm/pkdd17aoga-video.m4v}
 }
 

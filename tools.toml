@@ -1,0 +1,74 @@
+# Tools of the website. Editing this file and pushing it to main rebuilds the
+# cards of tools.html (scripts/build_pages.py, workflow
+# .github/workflows/site-pages.yml).
+#
+# [sections]: one line per section, in page order; intro may hold HTML.
+# [[tool]]: one block per card, shown in file order within its section.
+#   name        card title                                 (required)
+#   section     a key of [sections]                        (required)
+#   description one or two sentences, may hold HTML        (required)
+#   years       e.g. "2025 – present"
+#   tags        e.g. ["C++", "Open source"]
+#   image       logo path, e.g. "images/oscar.png"
+#   links       at most two buttons: { Label = "URL", Label2 = "URL" }
+
+[sections]
+research = { title = "Research tools", intro = "Software I build or contribute to as part of my research." }
+misc = { title = "Misc. tools", intro = 'Small utilities born from side needs. More on <a href="https://github.com/johnaoga" target="_blank">GitHub</a>.' }
+
+[[tool]]
+name = "CPPxDIC"
+section = "research"
+years = "2025 – present"
+tags = ["C++", "Open source"]
+description = "C++ implementation of xDIC: 2D digital image correlation (DIC) analysis developed for neuroscientific applications (full-field displacement and strain measurement from image sequences). Continuously developed at INMA/UCLouvain."
+links = { GitHub = "https://github.com/xdic-dev/CPPxDIC" }
+
+[[tool]]
+name = "CppNCorr"
+section = "research"
+years = "2025 – present"
+tags = ["C++", "Open source"]
+description = "Fast 2D digital image correlation software in C++ (Ncorr-style algorithms), companion of CPPxDIC for high-throughput neuroscience imaging pipelines."
+links = { GitHub = "https://github.com/xdic-dev/CppNCorr" }
+
+[[tool]]
+name = "PANTHER"
+section = "research"
+years = "2023 – present"
+tags = ["Python / Ivy", "Open source"]
+description = "Pluginizable testing environment for network protocols: formal specification (Ivy), reproducible network simulation (Shadow), YAML-driven workflows and a stateful fuzzer plugin. Used to discover and reproduce QUIC vulnerabilities."
+links = { GitHub = "https://github.com/ElNiak/PANTHER", Paper = "https://doi.org/10.1016/j.scico.2025.103389" }
+
+[[tool]]
+name = "Dionysos.jl"
+section = "research"
+years = "2024 – present"
+tags = ["Julia", "Contributor"]
+description = "Control-system problem solver (abstraction-based control of hybrid/nonlinear systems) developed at UCLouvain. I contribute to the optimization and solver side."
+links = { Documentation = "https://dionysos-dev.github.io/Dionysos.jl/stable/", GitHub = "https://github.com/dionysos-dev/Dionysos.jl" }
+
+[[tool]]
+name = "OscaR — CP4DM constraints"
+section = "research"
+years = "2015 – 2020"
+tags = ["Scala", "Open source"]
+image = "images/oscar.png"
+description = "Global constraints for pattern mining in the OscaR constraint solver: PPIC/PPICt (sequential patterns, with time constraints), CoverSize (frequent itemsets), EpisodeSupport (episode mining) and PRL (probabilistic rule lists). Executables and demos on the CP4DM site."
+links = { CP4DM = "http://sites.uclouvain.be/cp4dm/", Code = "https://bitbucket.org/oscarlib/oscar/src/dev/oscar-ml/src/main/scala/oscar/ml/pm/" }
+
+[[tool]]
+name = "ΩPs-DSL"
+section = "research"
+years = "2019"
+tags = ["Scala"]
+description = "Domain-specific language for pattern-set mining problems: describe the network, its parameters and the loss function computed on the data, then compile it to Boolean circuits."
+links = { Paper = "https://dial.uclouvain.be/pr/boreal/object/boreal%3A218163/datastream/PDF_01/view" }
+
+[[tool]]
+name = "Conference Programme Manager (cpm)"
+section = "misc"
+years = "2025 – present"
+tags = ["Python", "PyPI"]
+description = "Generate structured conference programmes from paper submissions, topic preferences, room/chair resources and scheduling constraints (with optional SBERT paper–topic similarity). <code>pip install conf-program-manager</code>"
+links = { PyPI = "https://pypi.org/project/conf-program-manager/", GitHub = "https://github.com/johnaoga/cpm" }
